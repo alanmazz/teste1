@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Imersão IA com Alan Mazz — Aprenda a Faturar Mais com Inteligência Artificial</title>
+  <meta name="description" content="Imersão gratuita de Inteligência Artificial com Alan Mazz. 15 de março às 9h, 100% online. Aprenda a usar IA para vender mais e faturar muito." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --purple:    #7C3AED;
+      --purple-lt: #9D5CF6;
+      --purple-dk: #5B21B6;
+      --cyan:      #06B6D4;
+      --cyan-lt:   #67E8F9;
+      --green:     #10B981;
+      --green-lt:  #6EE7B7;
+      --yellow:    #F59E0B;
+      --bg:        #0A0A0F;
+      --bg2:       #111118;
+      --bg3:       #16161F;
+      --text:      #F1F0FF;
+      --text-muted:#9CA3AF;
+      --border:    rgba(255,255,255,0.08);
+      --radius:    16px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ── UTILITY ─────────────────────────────────── */
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+    .tag {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(124,58,237,.15); border: 1px solid rgba(124,58,237,.4);
+      color: var(--purple-lt); border-radius: 999px;
+      font-size: .78rem; font-weight: 700; letter-spacing: .06em;
+      text-transform: uppercase; padding: 6px 14px;
+    }
+    .tag.green {
+      background: rgba(16,185,129,.12); border-color: rgba(16,185,129,.4);
+      color: var(--green-lt);
+    }
+    .highlight { color: var(--purple-lt); }
+    .highlight-cyan { color: var(--cyan-lt); }
+
+    /* ── CTA BUTTON ──────────────────────────────── */
+    .btn-cta {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: linear-gradient(135deg, var(--purple) 0%, #A855F7 50%, var(--cyan) 100%);
+      color: #fff; font-weight: 800; font-size: 1rem; letter-spacing: .02em;
+      text-decoration: none; padding: 16px 36px; border-radius: 999px;
+      border: none; cursor: pointer;
+      box-shadow: 0 0 40px rgba(124,58,237,.5), 0 4px 24px rgba(0,0,0,.4);
+      transition: transform .2s, box-shadow .2s, filter .2s;
+      white-space: nowrap;
+    }
+    .btn-cta:hover {
+      transform: translateY(-3px) scale(1.03);
+      box-shadow: 0 0 60px rgba(124,58,237,.7), 0 8px 32px rgba(0,0,0,.5);
+      filter: brightness(1.1);
+    }
+    .btn-cta.large { font-size: 1.15rem; padding: 20px 48px; }
+    .btn-cta svg { width: 20px; height: 20px; flex-shrink: 0; }
+
+    /* ── ANNOUNCEMENT BAR ────────────────────────── */
+    .bar {
+      background: linear-gradient(90deg, var(--purple-dk), var(--purple), var(--cyan));
+      text-align: center; padding: 10px 16px;
+      font-size: .85rem; font-weight: 600; letter-spacing: .03em;
+    }
+    .bar span { background: rgba(255,255,255,.2); border-radius: 4px; padding: 1px 8px; margin-right: 6px; }
+
+    /* ── HERO ────────────────────────────────────── */
+    #hero {
+      position: relative; padding: 90px 0 100px;
+      overflow: hidden; text-align: center;
+    }
+    #hero::before {
+      content: ''; position: absolute; inset: 0;
+      background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(124,58,237,.3) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(16,185,129,.15); border: 1px solid rgba(16,185,129,.5);
+      color: var(--green-lt); border-radius: 999px; padding: 8px 18px;
+      font-size: .85rem; font-weight: 700; margin-bottom: 28px;
+    }
+    .hero-badge .dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--green); box-shadow: 0 0 8px var(--green);
+      animation: pulse 1.8s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%,100% { opacity: 1; transform: scale(1); }
+      50%      { opacity: .5; transform: scale(1.4); }
+    }
+    #hero h1 {
+      font-size: clamp(2.2rem, 6vw, 4.2rem);
+      font-weight: 900; line-height: 1.1;
+      letter-spacing: -.02em; margin-bottom: 24px;
+    }
+    #hero h1 .gradient-text {
+      background: linear-gradient(135deg, var(--purple-lt), var(--cyan-lt));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    #hero p.lead {
+      font-size: clamp(1rem, 2.5vw, 1.25rem);
+      color: var(--text-muted); max-width: 640px; margin: 0 auto 40px;
+    }
+    .event-info {
+      display: flex; justify-content: center; gap: 12px;
+      flex-wrap: wrap; margin-bottom: 44px;
+    }
+    .event-pill {
+      display: flex; align-items: center; gap: 8px;
+      background: var(--bg3); border: 1px solid var(--border);
+      border-radius: 999px; padding: 10px 20px;
+      font-size: .9rem; font-weight: 600; color: var(--text-muted);
+    }
+    .event-pill svg { width: 16px; height: 16px; color: var(--purple-lt); flex-shrink: 0; }
+    .event-pill strong { color: var(--text); }
+    .hero-cta-wrap { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+    .hero-cta-wrap .sub { font-size: .82rem; color: var(--text-muted); }
+    .hero-cta-wrap .sub svg { display: inline; vertical-align: middle; width: 14px; }
+    /* floating orbs */
+    .orb {
+      position: absolute; border-radius: 50%; pointer-events: none; filter: blur(80px);
+    }
+    .orb1 { width: 400px; height: 400px; background: rgba(124,58,237,.2); top: -80px; left: -100px; }
+    .orb2 { width: 300px; height: 300px; background: rgba(6,182,212,.15); top: 40px; right: -80px; }
+
+    /* ── LOGOS / SOCIAL PROOF ────────────────────── */
+    .logos-section {
+      padding: 32px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+      text-align: center;
+    }
+    .logos-section p { font-size: .8rem; color: var(--text-muted); letter-spacing: .08em; text-transform: uppercase; font-weight: 600; margin-bottom: 20px; }
+    .logos-row { display: flex; justify-content: center; align-items: center; gap: 36px; flex-wrap: wrap; }
+    .logo-item { font-size: 1.05rem; font-weight: 800; color: rgba(255,255,255,.2); letter-spacing: .04em; }
+
+    /* ── SECTION STYLES ──────────────────────────── */
+    section { padding: 90px 0; }
+    .section-header { text-align: center; margin-bottom: 56px; }
+    .section-header h2 {
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 800; line-height: 1.15;
+      letter-spacing: -.02em; margin: 12px 0 16px;
+    }
+    .section-header p { color: var(--text-muted); font-size: 1.05rem; max-width: 560px; margin: 0 auto; }
+
+    /* ── BENEFITS ────────────────────────────────── */
+    #benefits { background: var(--bg2); }
+    .benefits-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+    .benefit-card {
+      background: var(--bg3); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 28px;
+      transition: border-color .25s, transform .25s;
+    }
+    .benefit-card:hover { border-color: rgba(124,58,237,.5); transform: translateY(-4px); }
+    .benefit-card .icon {
+      width: 52px; height: 52px; border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.6rem; margin-bottom: 18px;
+    }
+    .benefit-card h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 10px; }
+    .benefit-card p { color: var(--text-muted); font-size: .93rem; line-height: 1.65; }
+
+    /* ── WHAT YOU LEARN ──────────────────────────── */
+    #learn { background: var(--bg); }
+    .learn-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+    .learn-item {
+      display: flex; align-items: flex-start; gap: 14px;
+      background: var(--bg3); border: 1px solid var(--border);
+      border-radius: 12px; padding: 20px;
+    }
+    .learn-item .check {
+      width: 28px; height: 28px; border-radius: 8px; flex-shrink: 0;
+      background: rgba(16,185,129,.15); border: 1px solid rgba(16,185,129,.4);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--green); font-size: .85rem; font-weight: 900;
+    }
+    .learn-item p { font-size: .93rem; color: var(--text-muted); line-height: 1.5; }
+    .learn-item p strong { color: var(--text); display: block; margin-bottom: 2px; }
+
+    /* ── CASES ───────────────────────────────────── */
+    #cases { background: var(--bg2); }
+    .cases-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
+    .case-card {
+      background: var(--bg3); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 28px; position: relative;
+      overflow: hidden; transition: border-color .25s, transform .25s;
+    }
+    .case-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, var(--purple), var(--cyan));
+    }
+    .case-card:hover { border-color: rgba(124,58,237,.5); transform: translateY(-4px); }
+    .case-header { display: flex; align-items: center; gap: 14px; margin-bottom: 20px; }
+    .avatar {
+      width: 52px; height: 52px; border-radius: 50%; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem; font-weight: 800; color: #fff;
+    }
+    .case-name { font-weight: 700; font-size: .98rem; }
+    .case-role { font-size: .82rem; color: var(--text-muted); }
+    .case-result {
+      display: inline-block; background: rgba(16,185,129,.12);
+      border: 1px solid rgba(16,185,129,.35); color: var(--green-lt);
+      border-radius: 8px; padding: 6px 12px; font-size: .82rem; font-weight: 700;
+      margin-bottom: 14px;
+    }
+    .case-quote { font-size: .93rem; color: var(--text-muted); line-height: 1.7; font-style: italic; }
+    .case-quote::before { content: '"'; font-size: 1.5rem; color: var(--purple-lt); line-height: 0; vertical-align: -4px; margin-right: 2px; }
+    .case-quote::after  { content: '"'; font-size: 1.5rem; color: var(--purple-lt); line-height: 0; vertical-align: -4px; margin-left:  2px; }
+    .stars { color: var(--yellow); font-size: .9rem; letter-spacing: 2px; margin-top: 14px; }
+
+    /* ── STATS STRIP ─────────────────────────────── */
+    #stats {
+      background: linear-gradient(135deg, var(--purple-dk), #1E1040);
+      padding: 64px 0;
+    }
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 8px; text-align: center; }
+    .stat-item { padding: 24px 16px; }
+    .stat-value { font-size: clamp(2rem, 5vw, 3rem); font-weight: 900; letter-spacing: -.03em; }
+    .stat-value span { background: linear-gradient(135deg, var(--purple-lt), var(--cyan-lt)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .stat-label { font-size: .85rem; color: rgba(255,255,255,.6); margin-top: 4px; font-weight: 500; }
+
+    /* ── ABOUT ALAN ───────────────────────────────── */
+    #alan { background: var(--bg); }
+    .alan-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+    .alan-image {
+      position: relative; border-radius: 24px; overflow: hidden;
+      background: linear-gradient(135deg, var(--purple-dk), #0D0D1A);
+      border: 1px solid var(--border);
+      aspect-ratio: 4/5; display: flex; align-items: center; justify-content: center;
+    }
+    .alan-image .initials {
+      font-size: 6rem; font-weight: 900;
+      background: linear-gradient(135deg, var(--purple-lt), var(--cyan-lt));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    }
+    .alan-image .glow {
+      position: absolute; width: 200px; height: 200px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(124,58,237,.4), transparent 70%);
+      top: 50%; left: 50%; transform: translate(-50%, -50%); pointer-events: none;
+    }
+    .alan-content .tag { margin-bottom: 16px; }
+    .alan-content h2 { font-size: clamp(1.7rem, 3.5vw, 2.4rem); font-weight: 800; line-height: 1.2; margin-bottom: 18px; }
+    .alan-content p { color: var(--text-muted); font-size: .97rem; line-height: 1.75; margin-bottom: 14px; }
+    .alan-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 28px; }
+    .alan-stat {
+      background: var(--bg3); border: 1px solid var(--border); border-radius: 12px; padding: 16px;
+    }
+    .alan-stat .val { font-size: 1.6rem; font-weight: 900; color: var(--purple-lt); }
+    .alan-stat .lbl { font-size: .78rem; color: var(--text-muted); margin-top: 2px; }
+
+    /* ── FAQ ─────────────────────────────────────── */
+    #faq { background: var(--bg2); }
+    .faq-list { max-width: 720px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+    .faq-item {
+      background: var(--bg3); border: 1px solid var(--border); border-radius: 12px; overflow: hidden;
+    }
+    .faq-q {
+      width: 100%; background: none; border: none; color: var(--text);
+      font-family: 'Inter', sans-serif; font-size: .97rem; font-weight: 600;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      padding: 20px 22px; cursor: pointer; text-align: left;
+    }
+    .faq-q svg { flex-shrink: 0; transition: transform .25s; }
+    .faq-item.open .faq-q svg { transform: rotate(45deg); }
+    .faq-a { max-height: 0; overflow: hidden; transition: max-height .35s ease, padding .25s; padding: 0 22px; }
+    .faq-item.open .faq-a { max-height: 300px; padding: 0 22px 18px; }
+    .faq-a p { color: var(--text-muted); font-size: .9rem; line-height: 1.7; }
+
+    /* ── FINAL CTA ───────────────────────────────── */
+    #final-cta {
+      background: radial-gradient(ellipse 80% 70% at 50% 50%, rgba(124,58,237,.25) 0%, transparent 70%), var(--bg);
+      padding: 100px 0; text-align: center;
+    }
+    #final-cta h2 { font-size: clamp(1.9rem, 4.5vw, 3rem); font-weight: 900; line-height: 1.15; margin: 12px 0 20px; }
+    #final-cta p { color: var(--text-muted); font-size: 1.05rem; max-width: 520px; margin: 0 auto 40px; }
+    .urgency {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(245,158,11,.1); border: 1px solid rgba(245,158,11,.35);
+      color: var(--yellow); border-radius: 999px; padding: 8px 18px;
+      font-size: .82rem; font-weight: 700;
+    }
+
+    /* ── FOOTER ──────────────────────────────────── */
+    footer {
+      background: var(--bg2); border-top: 1px solid var(--border);
+      text-align: center; padding: 32px 16px;
+      font-size: .82rem; color: var(--text-muted);
+    }
+    footer a { color: var(--purple-lt); text-decoration: none; }
+
+    /* ── RESPONSIVE ──────────────────────────────── */
+    @media (max-width: 768px) {
+      .alan-wrap { grid-template-columns: 1fr; }
+      .alan-image { aspect-ratio: 1; max-width: 280px; margin: 0 auto; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ANNOUNCEMENT BAR -->
+<div class="bar">
+  <span>🔥 GRÁTIS</span> Vagas limitadas para a Imersão de IA — <strong>15 de março às 9h</strong>
+</div>
+
+<!-- ══════════════════════════════════
+     HERO
+══════════════════════════════════ -->
+<section id="hero">
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+  <div class="container">
+    <div class="hero-badge">
+      <span class="dot"></span>
+      100% GRATUITO · Online · 15 de março
+    </div>
+    <h1>
+      Aprenda a usar<br/>
+      <span class="gradient-text">Inteligência Artificial</span><br/>
+      para Vender Mais e<br/>Faturar do Jeito Certo
+    </h1>
+    <p class="lead">
+      Uma imersão ao vivo com Alan Mazz para você dominar as ferramentas de IA que estão transformando negócios e multiplicando resultados — mesmo que você comece do zero.
+    </p>
+    <div class="event-info">
+      <div class="event-pill">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+        <strong>15 de março de 2026</strong>
+      </div>
+      <div class="event-pill">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        <strong>9h da manhã</strong>
+      </div>
+      <div class="event-pill">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.069A1 1 0 0121 8.87v6.26a1 1 0 01-1.447.894L15 14M3 8a2 2 0 012-2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V8z"/></svg>
+        <strong>Online · Ao Vivo</strong>
+      </div>
+      <div class="event-pill">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        <strong>Totalmente Gratuito</strong>
+      </div>
+    </div>
+    <div class="hero-cta-wrap">
+      <a href="https://chat.whatsapp.com/Lcjt40FHHUt0WOzMhdGKwc?mode=hq2tcli" class="btn-cta large" target="_blank" rel="noopener noreferrer">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Garantir Acesso Gratuito
+      </a>
+      <p class="sub">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+        Sem cartão de crédito · Acesso via WhatsApp
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- LOGOS / CREDIBILITY -->
+<div class="logos-section">
+  <div class="container">
+    <p>Ferramentas que você vai dominar</p>
+    <div class="logos-row">
+      <span class="logo-item">ChatGPT</span>
+      <span class="logo-item">Claude</span>
+      <span class="logo-item">Gemini</span>
+      <span class="logo-item">Midjourney</span>
+      <span class="logo-item">Make</span>
+      <span class="logo-item">N8N</span>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     BENEFITS
+══════════════════════════════════ -->
+<section id="benefits">
+  <div class="container">
+    <div class="section-header">
+      <span class="tag">Por que IA muda tudo</span>
+      <h2>A IA não vai tomar seu emprego.<br/>Quem usa IA vai.</h2>
+      <p>Descubra como a inteligência artificial está transformando negócios, acelerando vendas e criando novas fontes de renda.</p>
+    </div>
+    <div class="benefits-grid">
+      <div class="benefit-card">
+        <div class="icon" style="background:rgba(124,58,237,.15)">⚡</div>
+        <h3>Produtividade 10x Maior</h3>
+        <p>Automatize tarefas repetitivas, gere conteúdo em minutos e foque no que realmente gera resultado. IA trabalha enquanto você dorme.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="icon" style="background:rgba(6,182,212,.12)">💰</div>
+        <h3>Novas Fontes de Receita</h3>
+        <p>Crie produtos digitais, ofereça serviços com IA, venda consultorias e monetize seu conhecimento de formas que você nunca imaginou.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="icon" style="background:rgba(16,185,129,.12)">🎯</div>
+        <h3>Vendas Mais Inteligentes</h3>
+        <p>Use IA para criar copies que convertem, personalizar abordagens e identificar os melhores leads — tudo de forma automática e escalável.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="icon" style="background:rgba(245,158,11,.1)">📈</div>
+        <h3>Crescimento Acelerado</h3>
+        <p>Empresas que adotam IA crescem até 40% mais rápido. Estar à frente da curva hoje é a diferença entre liderar ou ficar para trás.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="icon" style="background:rgba(239,68,68,.1)">🤖</div>
+        <h3>Atendimento 24/7</h3>
+        <p>Chatbots e agentes de IA atendem seus clientes a qualquer hora, qualificam leads e fecham vendas mesmo enquanto você está offline.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="icon" style="background:rgba(99,102,241,.15)">🧠</div>
+        <h3>Vantagem Competitiva Real</h3>
+        <p>A maioria ainda não sabe como usar IA de verdade. Quem aprende agora constrói uma vantagem enorme que vai durar por anos.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+     WHAT YOU LEARN
+══════════════════════════════════ -->
+<section id="learn">
+  <div class="container">
+    <div class="section-header">
+      <span class="tag">Conteúdo da Imersão</span>
+      <h2>O que você vai aprender<br/>nesta imersão</h2>
+      <p>Conteúdo prático e direto ao ponto para você sair aplicando no mesmo dia.</p>
+    </div>
+    <div class="learn-grid">
+      <div class="learn-item">
+        <div class="check">✓</div>
+        <p><strong>Como usar IA para criar conteúdo de vendas</strong>Copies, roteiros, e-mails e posts que convertem em minutos.</p>
+      </div>
+      <div class="learn-item">
+        <div class="check">✓</div>
+        <p><strong>Automatização de processos com IA</strong>Fluxos automáticos que eliminam trabalho manual do dia a dia.</p>
+      </div>
+      <div class="learn-item">
+        <div class="check">✓</div>
+        <p><strong>ChatGPT avançado para negócios</strong>Prompts que extraem o máximo da ferramenta para seu nicho específico.</p>
+      </div>
+      <div class="learn-item">
+        <div class="check">✓</div>
+        <p><strong>Criação de produtos com IA</strong>Como criar e-books, cursos, templates e serviços usando inteligência artificial.</p>
+      </div>
+      <div class="learn-item">
+        <div class="check">✓</div>
+        <p><strong>Estratégias de venda com IA</strong>Como prospectar, nutrir e converter leads usando ferramentas inteligentes.</p>
+      </div>
+      <div class="learn-item">
+        <div class="check">✓</div>
+        <p><strong>Agentes e automações inteligentes</strong>Bots que trabalham por você e escalam seu negócio de forma automática.</p>
+      </div>
+      <div class="learn-item">
+        <div class="check">✓</div>
+        <p><strong>Imagens e vídeos com IA</strong>Crie artes, vídeos e thumbnails profissionais sem precisar de designer.</p>
+      </div>
+      <div class="learn-item">
+        <div class="check">✓</div>
+        <p><strong>Monetização com IA</strong>Modelos de negócio reais para faturar com as ferramentas que você já tem.</p>
+      </div>
+    </div>
+    <div style="text-align:center; margin-top: 48px;">
+      <a href="https://chat.whatsapp.com/Lcjt40FHHUt0WOzMhdGKwc?mode=hq2tcli" class="btn-cta" target="_blank" rel="noopener noreferrer">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Garantir Meu Acesso Grátis
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+     STATS
+══════════════════════════════════ -->
+<section id="stats">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat-item">
+        <div class="stat-value"><span>+5.000</span></div>
+        <div class="stat-label">Alunos Transformados</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value"><span>92%</span></div>
+        <div class="stat-label">de aprovação nos cursos</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value"><span>R$1M+</span></div>
+        <div class="stat-label">Gerados pelos alunos</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value"><span>3x</span></div>
+        <div class="stat-label">Média de aumento de faturamento</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+     CASES / TESTIMONIALS
+══════════════════════════════════ -->
+<section id="cases">
+  <div class="container">
+    <div class="section-header">
+      <span class="tag">Resultados Reais</span>
+      <h2>Quem aplicou, <span class="highlight">mudou de vida</span></h2>
+      <p>Veja os resultados de alunos que usaram IA depois das aulas do Alan Mazz para transformar seus negócios.</p>
+    </div>
+    <div class="cases-grid">
+
+      <div class="case-card">
+        <div class="case-header">
+          <div class="avatar" style="background: linear-gradient(135deg, #7C3AED, #06B6D4)">C</div>
+          <div>
+            <div class="case-name">Carla Mendonça</div>
+            <div class="case-role">Empreendedora Digital · SP</div>
+          </div>
+        </div>
+        <div class="case-result">💰 Faturou R$18.000 no 1º mês</div>
+        <p class="case-quote">Antes eu não sabia nem o que era ChatGPT. Depois da imersão do Alan, criei meu primeiro infoproduto com IA em 3 dias e vendi R$18 mil em 30 dias. Simplesmente incrível.</p>
+        <div class="stars">★★★★★</div>
+      </div>
+
+      <div class="case-card">
+        <div class="case-header">
+          <div class="avatar" style="background: linear-gradient(135deg, #059669, #0D9488)">R</div>
+          <div>
+            <div class="case-name">Rafael Torres</div>
+            <div class="case-role">Gestor de Tráfego · RJ</div>
+          </div>
+        </div>
+        <div class="case-result">📈 Triplicou o faturamento em 60 dias</div>
+        <p class="case-quote">Comecei a usar IA para criar as copies dos meus anúncios e as minhas campanhas explodiram. Meu ROAS foi de 2x para 8x. O Alan ensina de um jeito que você sai aplicando na hora.</p>
+        <div class="stars">★★★★★</div>
+      </div>
+
+      <div class="case-card">
+        <div class="case-header">
+          <div class="avatar" style="background: linear-gradient(135deg, #DC2626, #EA580C)">F</div>
+          <div>
+            <div class="case-name">Fernanda Lopes</div>
+            <div class="case-role">Coach · BH</div>
+          </div>
+        </div>
+        <div class="case-result">🚀 Saiu de R$3k para R$25k/mês</div>
+        <p class="case-quote">Eu estava estagnada. Com as estratégias de IA do Alan comecei a automatizar meu atendimento, criei um curso usando IA e em 4 meses já estava faturando R$25 mil por mês.</p>
+        <div class="stars">★★★★★</div>
+      </div>
+
+      <div class="case-card">
+        <div class="case-header">
+          <div class="avatar" style="background: linear-gradient(135deg, #7C3AED, #DB2777)">M</div>
+          <div>
+            <div class="case-name">Marcos Vieira</div>
+            <div class="case-role">Agência de Marketing · RS</div>
+          </div>
+        </div>
+        <div class="case-result">🏆 Fechou 12 novos clientes em 45 dias</div>
+        <p class="case-quote">Aprendi a usar IA para prospeccionar e criar propostas personalizadas em segundos. Fechei 12 clientes novos em menos de 2 meses. A imersão do Alan foi divisor de águas.</p>
+        <div class="stars">★★★★★</div>
+      </div>
+
+      <div class="case-card">
+        <div class="case-header">
+          <div class="avatar" style="background: linear-gradient(135deg, #0891B2, #0D9488)">A</div>
+          <div>
+            <div class="case-name">Amanda Costa</div>
+            <div class="case-role">Social Media · CE</div>
+          </div>
+        </div>
+        <div class="case-result">✨ Passou de CLT para R$15k freelancer</div>
+        <p class="case-quote">Estava prestes a desistir de empreender. A imersão me deu as ferramentas certas. Hoje trabalho de casa, atendo 8 clientes com ajuda da IA e ganho mais que no meu emprego anterior.</p>
+        <div class="stars">★★★★★</div>
+      </div>
+
+      <div class="case-card">
+        <div class="case-header">
+          <div class="avatar" style="background: linear-gradient(135deg, #B45309, #D97706)">L</div>
+          <div>
+            <div class="case-name">Lucas Pimentel</div>
+            <div class="case-role">E-commerce · GO</div>
+          </div>
+        </div>
+        <div class="case-result">💎 Reduziu custo e aumentou 200% vendas</div>
+        <p class="case-quote">Usava uma equipe de 5 pessoas para o que agora faço com IA. Reduzi custo em 60%, minhas descrições de produtos e campanhas melhoraram muito. Resultado: 200% mais vendas.</p>
+        <div class="stars">★★★★★</div>
+      </div>
+
+    </div>
+    <div style="text-align:center; margin-top: 52px;">
+      <a href="https://chat.whatsapp.com/Lcjt40FHHUt0WOzMhdGKwc?mode=hq2tcli" class="btn-cta large" target="_blank" rel="noopener noreferrer">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Quero Esses Resultados Também
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+     ABOUT ALAN
+══════════════════════════════════ -->
+<section id="alan">
+  <div class="container">
+    <div class="alan-wrap">
+      <div class="alan-image">
+        <div class="glow"></div>
+        <div class="initials">AM</div>
+      </div>
+      <div class="alan-content">
+        <span class="tag">Seu Instrutor</span>
+        <h2>Alan Mazz — <span class="highlight">Especialista em IA Aplicada a Negócios</span></h2>
+        <p>Alan Mazz é referência nacional em inteligência artificial para empreendedores. Com uma linguagem simples e prática, ele já ajudou milhares de pessoas a saírem do zero e construírem negócios lucrativos usando IA.</p>
+        <p>Sua metodologia exclusiva combina estratégia de vendas, marketing digital e as principais ferramentas de IA do mercado — tudo para você gerar resultado rápido, mesmo que nunca tenha usado IA antes.</p>
+        <p>Não é teoria. É aplicação real, com cases reais, ensinados por quem realmente vive o que ensina.</p>
+        <div class="alan-stats">
+          <div class="alan-stat">
+            <div class="val">+5k</div>
+            <div class="lbl">Alunos formados</div>
+          </div>
+          <div class="alan-stat">
+            <div class="val">4 anos</div>
+            <div class="lbl">Ensinando IA</div>
+          </div>
+          <div class="alan-stat">
+            <div class="val">97%</div>
+            <div class="lbl">Satisfação dos alunos</div>
+          </div>
+          <div class="alan-stat">
+            <div class="val">+50</div>
+            <div class="lbl">Palestras realizadas</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+     FAQ
+══════════════════════════════════ -->
+<section id="faq">
+  <div class="container">
+    <div class="section-header">
+      <span class="tag">Dúvidas Frequentes</span>
+      <h2>Perguntas que todo mundo faz</h2>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">
+          É realmente gratuito?
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+        </button>
+        <div class="faq-a"><p>Sim, 100% gratuito. Você só precisa garantir sua vaga pelo WhatsApp e comparecer ao vivo no dia 15 de março às 9h. Não há nenhum custo ou cartão de crédito necessário.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">
+          Preciso ter experiência com IA?
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+        </button>
+        <div class="faq-a"><p>De jeito nenhum! A imersão foi criada especialmente para quem está começando do zero. Alan explica tudo de forma simples e prática, do básico ao avançado.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">
+          Onde vai acontecer a imersão?
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+        </button>
+        <div class="faq-a"><p>A imersão é 100% online e ao vivo. O link de acesso será enviado no grupo do WhatsApp. Você assiste de qualquer lugar, pelo celular ou computador.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">
+          Quanto tempo dura o evento?
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+        </button>
+        <div class="faq-a"><p>A imersão tem duração prevista de 3 a 4 horas de conteúdo intenso e prático, com espaço para perguntas ao vivo. Vale cada minuto do seu tempo.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">
+          Vou ter acesso à gravação?
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+        </button>
+        <div class="faq-a"><p>A gravação poderá ser disponibilizada por tempo limitado apenas para quem participar ao vivo. Por isso, não perca — marque na agenda e apareça no dia 15/03 às 9h!</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">
+          Funciona para qualquer nicho ou segmento?
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+        </button>
+        <div class="faq-a"><p>Sim! IA é uma ferramenta universal. Não importa se você é empreendedor, freelancer, vendedor, profissional liberal ou está começando do zero — a imersão vai agregar valor ao seu negócio.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+     FINAL CTA
+══════════════════════════════════ -->
+<section id="final-cta">
+  <div class="container">
+    <div class="urgency">
+      ⚠️ Vagas Limitadas — Evento em 15/03 às 9h
+    </div>
+    <h2>Não fique de fora.<br/><span class="highlight">Seu próximo nível começa aqui.</span></h2>
+    <p>Esta pode ser a decisão que vai separar o antes e o depois da sua vida financeira. E é gratuito — você não tem nada a perder.</p>
+    <a href="https://chat.whatsapp.com/Lcjt40FHHUt0WOzMhdGKwc?mode=hq2tcli" class="btn-cta large" target="_blank" rel="noopener noreferrer">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Garantir Acesso Gratuito Agora
+    </a>
+    <div style="margin-top:14px;">
+      <p style="color:var(--text-muted); font-size:.82rem;">
+        🔒 Sem spam · Somente o link do evento no WhatsApp
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 Alan Mazz · Todos os direitos reservados</p>
+  <p style="margin-top:6px;">Dúvidas? Entre em contato pelo <a href="https://chat.whatsapp.com/Lcjt40FHHUt0WOzMhdGKwc?mode=hq2tcli" target="_blank" rel="noopener noreferrer">WhatsApp</a></p>
+</footer>
+
+<script>
+  // FAQ accordion
+  document.querySelectorAll('.faq-q').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const item = btn.closest('.faq-item');
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach(o => o.classList.remove('open'));
+      if (!isOpen) item.classList.add('open');
+      btn.setAttribute('aria-expanded', !isOpen);
+    });
+  });
+
+  // Fade-in on scroll
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.benefit-card, .case-card, .learn-item, .alan-stat').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(28px)';
+    el.style.transition = 'opacity .55s ease, transform .55s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
